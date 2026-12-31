@@ -97,6 +97,22 @@ footer{color:var(--verde)}
 .abierto .solapa{transform:scaleY(-.75);z-index:0}
 .abierto .carta{transform:translateY(-50%)}
 .sello{border:2px solid var(--oro)}
+/* portada con foto y acabado premium */
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.13;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E")}
+.hero{position:relative;isolation:isolate;justify-content:flex-end;padding:0 12% 34px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/1.jpg) center top/cover;-webkit-mask-image:linear-gradient(#000 42%,#0006 62%,transparent 80%);mask-image:linear-gradient(#000 42%,#0006 62%,transparent 80%)}
+.hero .script{font-size:clamp(3.8rem,17vw,5.6rem);line-height:.95;text-shadow:0 0 18px #faf6ef,0 0 8px #faf6ef}
+.hero .script span{font-size:.45em;line-height:1.1}
+.kicker,.dia{text-shadow:0 0 10px #faf6ef,0 0 6px #faf6ef}
+section{padding:58px 17%}
+section+section::before{content:"❦";display:block;margin:-34px 0 34px;color:var(--oro);font-size:1.5rem}
+h2{font-size:3.1rem;background:linear-gradient(105deg,#76591f,#b4934c 45%,#76591f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .15em}
+h3{text-transform:none;font-weight:600}
+.ico{color:var(--oro)}
+.btn{border-radius:40px;border:1px solid #d9c48a;box-shadow:inset 0 0 0 3px var(--verde),inset 0 0 0 4px #d9c48a80,0 6px 14px #14382a33;padding:13px 24px}
+.foto{width:74%;margin:14px auto;border:8px solid #fffdf8;outline:1px solid var(--oro);outline-offset:4px;box-shadow:0 16px 34px #3a422a33}
+.count div{border-color:var(--oro);box-shadow:inset 0 0 0 3px #fffc,inset 0 0 0 4px #b4934c66}
+.map{box-shadow:0 10px 24px #3a422a22}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -116,10 +132,9 @@ footer{color:var(--verde)}
 <main>
 <header class="hero">
   <p class="kicker">¡Nos casamos!</p>
-  <div class="arco"><img src="assets/1.jpg" alt="Verónica y Daniel"></div>
   <h1 class="script">Verónica<span>&amp;</span>Daniel</h1>
   <div class="sep">♥</div>
-  <p class="dia">10 de abril de 2027</p>
+  <p class="dia">Sábado 10 de abril de 2027</p>
 </header>
 <section>
   <p>Con mucha alegría queremos compartir contigo el día en que comenzamos una nueva vida juntos.</p>
@@ -130,13 +145,7 @@ footer{color:var(--verde)}
     <p><b>Padres del novio</b>Francisco Consuegra<br>Virgina Barrón</p>
   </div>
 </section>
-<section style="padding-top:0">
-  <p style="margin:14px 0">Tenemos el honor de invitarte a nuestra boda</p>
-  <p>Abril</p>
-  <div class="fecha"><span>Sábado</span><strong>10</strong><span>2027</span></div>
-</section>
 <img class="foto" src="assets/2.jpg" alt="Verónica y Daniel">
-
 <section>
   <h2>Reserva la fecha</h2>
   <div class="cal" id="cal"><b>D</b><b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b></div>
@@ -144,15 +153,16 @@ footer{color:var(--verde)}
   <div class="count" id="count"><div><b id="d">0</b>Días</div><div><b id="h">0</b>Horas</div><div><b id="m">0</b>Min</div><div><b id="s">0</b>Seg</div></div>
   <a class="btn" href="assets/boda.ics"><i class="fa-brands fa-apple"></i> Agendar en iPhone</a>
   <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Ver%C3%B3nica%20y%20Daniel&dates=20270410T203000Z/20270411T050000Z&location=Finca%20La%20Gloria&details=Llegada%202%3A30%20p.m.%2C%20ceremonia%20civil%203%3A00%20p.m.%2C%20banquete%204%3A00%20p.m."><i class="fa-brands fa-google"></i> Agendar en Google</a>
-  <div class="sep">♥</div>
+</section>
+<section>
+  <h2>Dónde y cuándo</h2>
   <i class="fa-solid fa-place-of-worship ico"></i>
   <h3>Ceremonia civil y recepción</h3>
   <p>Finca La Gloria<br>Recepción 2:30 p.m. · Civil 3:00 p.m.</p>
   <iframe class="map" id="mapa" loading="lazy" title="Mapa de Finca La Gloria"></iframe>
   <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x85ce013f636bc6f3:0xbe8f004e2ea504eb?entry=s&sa=X&ved=2ahUKEwj9zJK387CYAxUZH0QIHXlsPVEQ4kB6BAgVEAA&hl=es">Ver ubicación</a>
 </section>
-
-<section class="salvia">
+<section>
   <h2>Itinerario</h2>
   <ul class="tl">
     <li><i class="fa-solid fa-champagne-glasses"></i><div><b>2:30 p.m.</b>Recepción</div></li>
@@ -160,13 +170,14 @@ footer{color:var(--verde)}
     <li><i class="fa-solid fa-utensils"></i><div><b>4:00 p.m.</b>Banquete</div></li>
   </ul>
 </section>
-
+<img class="foto" src="assets/3.jpg" alt="Verónica y Daniel">
 <section>
   <i class="fa-solid fa-shirt ico"></i><h2>Vestimenta formal</h2>
   <p>Hombres: traje<br>Mujeres: vestido largo</p>
   <p style="margin-top:12px">Te pedimos evitar estos colores</p>
   <div class="chips"><span><i style="--c:#fff"></i>Blanco</span><span><i style="--c:#f3e9cf"></i>Crema</span><span><i style="--c:#d8c3a0"></i>Beige</span></div>
-  <div class="sep">♥</div>
+</section>
+<section>
   <i class="fa-solid fa-gift ico"></i><h2>Mesa de regalos</h2>
   <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, puedes hacerlo así:</p>
   <h3 style="margin-top:16px">Liverpool, evento 60031655</h3>
@@ -177,24 +188,14 @@ footer{color:var(--verde)}
   <p class="cuenta">60633833805</p>
   <button class="btn" onclick="copiar(this)">Copiar número</button>
 </section>
-
-<section class="salvia">
-  <i class="fa-brands fa-whatsapp ico"></i><h2>Confirma tu asistencia</h2>
-  <div id="pass" hidden><h3 id="gname"></h3><p>Lugares reservados: <b id="gpass"></b><br>Los pases son intransferibles.</p><label for="pc">¿Cuántas personas asistirán?</label><select id="pc"></select></div>
-  <div id="generic"><label for="rn">Nombre completo</label><input id="rn" autocomplete="name"><label for="ra">Respuesta</label><select id="ra"><option value="">Selecciona una opción</option><option>¡Sí, asistiré con gusto!</option><option>Lamento no poder acompañarlos</option></select></div>
-  <button class="btn" onclick="sendRSVP()">Confirmar por WhatsApp</button>
-  <p style="margin-top:10px">Confirma antes del 20 de marzo de 2027</p>
-  <div class="sep">♥</div>
-  <label for="wt">Buenos deseos</label><textarea id="wt" rows="3" placeholder="Con cariño para Verónica y Daniel…"></textarea>
-  <button class="btn" onclick="sendWishes()">Enviar mensaje</button>
-</section>
-
 <section>
   <h3>Hospedaje para foráneos</h3>
   <p>City Express Plus by Marriott Ciudad de México Periférico Sur Tlalpan</p>
   <iframe class="map" loading="lazy" title="Mapa del hotel" src="https://maps.google.com/maps?q=City+Express+Plus+by+Marriott+Ciudad+de+Mexico+Periferico+Sur+Tlalpan&output=embed"></iframe>
   <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/r8xvbhf6nUSQqz5FA">Ver ubicación</a>
-  <div class="sep">♥</div>
+</section>
+<img class="foto" src="assets/4.jpg" alt="Verónica y Daniel">
+<section>
   <h2>Nuestra playlist</h2>
   <p>Agrega las canciones que quieres bailar con nosotros.</p>
   <iframe class="sp" title="Playlist" loading="lazy" allow="encrypted-media" src="https://open.spotify.com/embed/playlist/6LcaTNzZsnEKvZiQcq85XO?utm_source=generator&si=3cc8a774f2c74795"></iframe>
@@ -204,11 +205,17 @@ footer{color:var(--verde)}
   <p>Escanea el código o toca el botón para compartir tus fotos y videos.</p>
   <img class="qr" alt="QR de la galería" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1z6CP6nlGMPH0jFB4dN-_5NL1eerudpHA%3Fusp%3Dsharing">
   <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1z6CP6nlGMPH0jFB4dN-_5NL1eerudpHA?usp=sharing">Subir mis fotos</a>
-  <div class="sep">♥</div>
-  <p>Esperamos celebrar contigo</p>
 </section>
-<img class="foto" src="assets/3.jpg" alt="Verónica y Daniel">
-<img class="foto" src="assets/4.jpg" alt="Verónica y Daniel">
+<section>
+  <i class="fa-brands fa-whatsapp ico"></i><h2>Confirma tu asistencia</h2>
+  <div id="pass" hidden><h3 id="gname"></h3><p>Lugares reservados: <b id="gpass"></b><br>Los pases son intransferibles.</p><label for="pc">¿Cuántas personas asistirán?</label><select id="pc"></select></div>
+  <div id="generic"><label for="rn">Nombre completo</label><input id="rn" autocomplete="name"><label for="ra">Respuesta</label><select id="ra"><option value="">Selecciona una opción</option><option>¡Sí, asistiré con gusto!</option><option>Lamento no poder acompañarlos</option></select></div>
+  <button class="btn" onclick="sendRSVP()">Confirmar por WhatsApp</button>
+  <p style="margin-top:10px">Confirma antes del 20 de marzo de 2027</p>
+  <div class="sep">♥</div>
+  <label for="wt">Buenos deseos</label><textarea id="wt" rows="3" placeholder="Con cariño para Verónica y Daniel…"></textarea>
+  <button class="btn" onclick="sendWishes()">Enviar mensaje</button>
+</section>
 <footer><p style="font:2.6rem var(--script)">Verónica &amp; Daniel</p><p>Invytia VIP Design</p></footer>
 </main>
 
