@@ -134,6 +134,10 @@ section .btn{display:inline-block;border-radius:7px;border:0;background:#414a2e;
 .tl{max-width:250px}.tl li{grid-template-columns:62px 1fr;min-height:92px}.tl .ln{width:42px;height:42px;margin:0}
 .tl b{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
 #gpass{display:inline-block;border:1px solid var(--olivo);padding:0 14px;margin-left:6px}
+/* capa mate y bases translúcidas */
+main::before{background:linear-gradient(rgba(238,233,220,.2),rgba(238,233,220,.2)),#faf6ef url(assets/fondo.jpg) center/100% 100%}
+section:not(.banda),footer{position:relative;isolation:isolate}
+section:not(.banda)::after,footer::after{content:"";position:absolute;inset:12px 9%;z-index:-1;border-radius:14px;background:rgba(255,250,239,.48);border:1px solid rgba(180,147,76,.18)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
